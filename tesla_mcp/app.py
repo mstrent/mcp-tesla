@@ -297,12 +297,7 @@ def get_vehicle_data(vehicle_tag: str, ctx: Context, endpoints: Optional[str] = 
     Fetch live vehicle data (location, climate, charge, etc.).
 
     Args:
-        endpoints: Optional semicolon-separated list of sections to return instead of the default set:
-            charge_state, climate_state, closures_state, drive_state, gui_settings, location_data,
-            charge_schedule_data, preconditioning_schedule_data, vehicle_config, vehicle_state,
-            vehicle_data_combo. The default set does not include charge_schedule_data or
-            preconditioning_schedule_data; request them to list schedules and their ids.
-            On firmware 2023.38+ location_data is needed for the vehicle's location.
+        endpoints: Semicolon-separated vehicle_data sections; include charge_schedule_data;preconditioning_schedule_data to list schedules.
     """
     bearer_token = _extract_bearer_token(ctx)
     return _execute(

@@ -172,6 +172,10 @@ mcp = FastMCP(
     website_url="https://app.myteslamate.com",
     instructions=BASE_INSTRUCTIONS,
 )
+from . import call_log as _call_log
+
+if _call_log.enabled():
+    mcp.add_middleware(_call_log.CallLogMiddleware())  # first, so it is the outermost
 client = TeslaClient()
 vehicle_module = VehicleEndpoints(client)
 commands_module = VehicleCommandsModule(client)
